@@ -404,9 +404,23 @@ const render=auto=>{auto=auto||AUTO;AUTO=false;clearInterval(endT);const prev=RO
  if(vd){const o=vd;vd=null;try{o.pause();o.removeAttribute("src");o.load()}catch(e){}}
  const m=$("#main");m.innerHTML=`<div class="view">${V[name]()}</div>`;
  document.body.classList.remove("ctab");
+ if(name!=="aula")animView(m);
  posHint();if(name==="aula"){$("#gnote").classList.remove("on");initPlayer(auto);renderCm();setTab(mob()?ptab:(ptab==="aulas"?"coment":ptab))}
  scrollTo(0,0)};
 addEventListener("hashchange",()=>render());
+/* animações de entrada: blocos surgem ao rolar e números contam */
+const RM=matchMedia("(prefers-reduced-motion:reduce)");let revIO=null;
+const countUp=el=>{const tn=[...el.childNodes].find(n=>n.nodeType===3&&/\d/.test(n.textContent));if(!tn)return;const m=tn.textContent.match(/^(\s*)(\d{1,3}(?:\.\d{3})*|\d+)(.*)$/s);if(!m)return;
+ const end=parseInt(m[2].replace(/\./g,""),10),dot=m[2].includes("."),t0=performance.now(),D=Math.min(1300,600+end*2);
+ const f=v=>dot?v.toLocaleString("pt-BR"):String(v);
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);tn.textContent=m[1]+f(Math.round(end*e))+m[3];if(k<1)requestAnimationFrame(step)};tn.textContent=m[1]+f(0)+m[3];requestAnimationFrame(step)};
+const animView=root=>{if(RM.matches||!("IntersectionObserver" in window))return;
+ if(revIO)revIO.disconnect();
+ revIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;revIO.unobserve(el);el.classList.add("in");
+  el.querySelectorAll(".big,.gkc>b,.k4d b,.k3 b,.kp b,.qtop b").forEach(n=>{if(!n.dataset.cu){n.dataset.cu=1;countUp(n)}});
+  setTimeout(()=>el.classList.remove("rv","in"),1400)}),{rootMargin:"0px 0px -6% 0px",threshold:.08});
+ const sel=".view>*,.view .sgrid>*,.view .gk>*,.view .trow,.view .cc,.view .row,.view .acc,.view .k4d>*,.view .lei,.view .mapc,.view .simc";
+ const seen=new Map();root.querySelectorAll(sel).forEach(el=>{const p=el.parentElement;const i=seen.get(p)||0;seen.set(p,i+1);el.classList.add("rv");el.style.setProperty("--rd",Math.min(i,8)*55+"ms");revIO.observe(el)})};
 
 /* ================= EVENTOS ================= */
 document.addEventListener("click",e=>{const t=e.target;
