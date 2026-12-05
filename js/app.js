@@ -5,7 +5,7 @@ const CHECKOUT_URL="https://pay.hub.la/LINK_DO_COMBO_RETA_FINAL?src=sistema_demo
 const {C,MAT,MODS,ALL,SEED,BYID,FREE,COURSES}=window.D;
 
 /* ---------- estado ---------- */
-const KEY="souto_demo_v3";
+const KEY="souto_demo_v4";
 let S={done:{},likes:{},cm:{},pos:{},theme:"dark",last:"ini-1",course:"sg",unl:0,w:0,user:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
