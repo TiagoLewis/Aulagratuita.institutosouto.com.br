@@ -390,7 +390,7 @@ addEventListener("resize",posHint);
 const go=(r,auto)=>{if(location.hash==="#/"+r)render(auto);else{AUTO=auto;location.hash="#/"+r}};
 let AUTO=false;
 let lastLeave=0,conteudoP=null;
-const needConteudo=()=>conteudoP||(conteudoP=new Promise(r=>{const sc=document.createElement("script");sc.src="js/conteudo.js";sc.onload=r;sc.onerror=r;document.head.appendChild(sc)}));
+const needConteudo=()=>conteudoP||(conteudoP=new Promise(r=>{const sc=document.createElement("script");sc.src="js/conteudo.js?v=1796488116";sc.onload=r;sc.onerror=r;document.head.appendChild(sc)}));
 const render=auto=>{auto=auto||AUTO;AUTO=false;clearInterval(endT);const prev=ROUTE;
  let r=(location.hash.replace(/^#\/?/,"")||"aula").split("/");let name=r[0];
  if(gated(name)&&V[name]){gateBlock();name="aula";r=["aula","ini-1"];try{history.replaceState(null,"","#/aula/ini-1")}catch(e){}}
