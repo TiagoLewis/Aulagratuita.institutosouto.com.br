@@ -24,7 +24,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .tap:active{transform:scale(.97)}
 
 /* fundo e sirene */
-.bgimg{position:fixed;inset:0;z-index:-2;background:#000 url(../img/bg-m.webp) center top/cover no-repeat}
+.bgimg{position:fixed;inset:0;z-index:-2;background:#000 url(../img/bg-m-pol.webp) center top/cover no-repeat}
 .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.62) 100%)}
 :root[data-theme=light] .bgimg{opacity:.07}
 .sir{position:fixed;top:0;left:0;right:0;height:3px;z-index:75;background:linear-gradient(90deg,#2f5bd3 0 50%,#e5443a 50% 100%)}
@@ -730,7 +730,7 @@ body.ctab .toast{bottom:calc(var(--dock) + var(--sb) + 88px)}
   .nv{min-height:36px;font-size:13px}
   .nv svg.i{width:16px;height:16px}
   .scrim{display:none}
-  .bgimg{left:var(--side);background:#000 url(../img/bg.webp) right center/cover no-repeat}
+  .bgimg{left:var(--side);background:#000 url(../img/bg-pol.webp) right center/cover no-repeat}
   .bgimg::after{background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.18) 100%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.4) 100%)}
   .sir{left:var(--side)}
   .main{margin-left:calc(var(--side) + max(24px,(100vw - var(--side) - 1000px)/2));margin-right:auto;padding:36px 0 60px;max-width:1000px;width:calc(100vw - var(--side) - 48px)}
@@ -856,7 +856,7 @@ body.ctab .toast{bottom:calc(var(--dock) + var(--sb) + 88px)}
 
 /* fundo: no celular a foto da viatura fica atrás de tudo */
 @media (max-width:1023px){
-  .bgimg{background:#000 url(../img/bg-m.webp) center top/cover no-repeat}
+  .bgimg{background:#000 url(../img/bg-m-pol.webp) center top/cover no-repeat}
   .bgimg::after{background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.6) 100%)}
   .side{display:none}
 }
@@ -1039,11 +1039,11 @@ body{background:transparent}
 }
 /* papel de parede de fundo (militar com giroflex) */
 @media (min-width:1024px){
-  .bgimg{left:var(--side);background:#000 url(../img/bg.webp) center 30%/cover no-repeat}
+  .bgimg{left:var(--side);background:#000 url(../img/bg-pol.webp) center 30%/cover no-repeat}
   .bgimg::after{background:radial-gradient(ellipse at 70% 30%,rgba(0,0,0,0),rgba(0,0,0,.3) 75%),linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.35))}
 }
 @media (max-width:1023px){
-  .bgimg{background:#000 url(../img/bg-m.webp) center top/cover no-repeat}
+  .bgimg{background:#000 url(../img/bg-m-pol.webp) center top/cover no-repeat}
   .bgimg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.45) 100%)}
 }
 

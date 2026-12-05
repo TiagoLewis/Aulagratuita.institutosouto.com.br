@@ -26,15 +26,15 @@ const ALL=[];MODS.forEach(md=>md.aulas.forEach(a=>{a.mod=md;ALL.push(a)}));
 
 /* cursos (todos com as funções limitadas na demonstração) */
 const COURSES=[
- {id:"pmerj",n:"PMERJ",s:"Soldado PM",full:"Polícia Militar do Estado do Rio de Janeiro",cat:"Polícia Militar",banca:"FGV",img:"img/cursos/pmerj.webp"},
- {id:"pmesp",n:"PMESP",s:"Soldado PM",full:"Polícia Militar do Estado de São Paulo",cat:"Polícia Militar",banca:"",img:"img/cursos/pmesp.webp"},
- {id:"pmes",n:"PMES",s:"Soldado PM",full:"Polícia Militar do Espírito Santo",cat:"Polícia Militar",banca:"",img:"img/cursos/pmes.webp"},
+ {id:"pmerj",n:"PMERJ",s:"Soldado PM",full:"Polícia Militar do Estado do Rio de Janeiro",cat:"Polícia Militar",banca:"FGV",img:"img/cursos/pmerj-v2.webp"},
+ {id:"pmesp",n:"PMESP",s:"Soldado PM",full:"Polícia Militar do Estado de São Paulo",cat:"Polícia Militar",banca:"",img:"img/cursos/pmesp-v2.webp"},
+ {id:"pmes",n:"PMES",s:"Soldado PM",full:"Polícia Militar do Espírito Santo",cat:"Polícia Militar",banca:"",img:"img/cursos/pmes-v2.webp"},
  {id:"ppmg",n:"PPMG",s:"Policial Penal",full:"Polícia Penal de Minas Gerais",cat:"Polícia Penal",banca:"",img:"img/cursos/ppmg.webp"},
  {id:"ppes",n:"PPES",s:"Policial Penal",full:"Polícia Penal do Espírito Santo",cat:"Polícia Penal",banca:"",img:"img/cursos/ppes.webp"},
  {id:"degase",n:"DEGASE",s:"Agente Socioeducativo",full:"DEGASE (RJ)",cat:"Socioeducativo",banca:"",img:"img/cursos/degase.webp"},
  {id:"gcmsp",n:"SÃO PAULO",pre:"GCM",s:"Guarda Civil",full:"Guarda Civil Metropolitana de São Paulo",cat:"Guarda Municipal",banca:"",img:"img/cursos/gcmsp.webp"},
  {id:"marica",n:"MARICÁ",pre:"GM",s:"Guarda Municipal",full:"Guarda Municipal de Maricá",cat:"Guarda Municipal",banca:"",img:"img/cursos/marica.webp"},
- {id:"sg",n:"SÃO GONÇALO",pre:"GM",s:"Guarda Municipal",full:"Guarda Municipal de São Gonçalo",cat:"Guarda Municipal",banca:"Instituto Selecon",img:"img/cursos/sg.webp",br:"img/brasao-gm-sao-goncalo.webp"},
+ {id:"sg",n:"SÃO GONÇALO",pre:"GM",s:"Guarda Municipal",full:"Guarda Municipal de São Gonçalo",cat:"Guarda Municipal",banca:"Instituto Selecon",img:"img/cursos/sg-v2.webp",br:"img/brasao-gm-sao-goncalo.webp"},
  {id:"queimados",n:"QUEIMADOS",pre:"GM",s:"Guarda Municipal",full:"Guarda Municipal de Queimados",cat:"Guarda Municipal",banca:"",img:"img/cursos/queimados.webp"},
  {id:"angra",n:"ANGRA",pre:"GCM",s:"Guarda Municipal",full:"Guarda Civil Municipal de Angra dos Reis",cat:"Guarda Municipal",banca:"IDIB",img:"img/cursos/angra.webp"},
 ];
