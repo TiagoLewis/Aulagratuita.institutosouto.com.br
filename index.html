@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>SISTEMA DEMO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/bg.webp">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 17V9a4 4 0 0 1 4-4h6M18 7v8a4 4 0 0 1-4 4H8"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5.5S4.5 4 8 4s4 1.5 4 1.5V20s-1-1-4-1-6 1-6 1zM22 5.5S19.5 4 16 4s-4 1.5-4 1.5V20s1-1 4-1 6 1 6 1z"/></symbol>
+ <symbol id="i-clap" viewBox="0 0 24 24"><path d="M4 11h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="m4 11-.7-3.3a1 1 0 0 1 .8-1.2L17.4 3.7a1 1 0 0 1 1.2.8L19.3 8 4 11zM8 6l2.5 3.8M13 5l2.5 3.8"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".6"/></symbol>
+ <symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></symbol>
+ <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+ <symbol id="i-qlist" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><path d="M13 6h8M13 9h5M13 16h8M13 19h5"/></symbol>
+ <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 4A3.5 3.5 0 0 0 6 7.5 3.5 3.5 0 0 0 3.5 13 3.5 3.5 0 0 0 7 19.5a3 3 0 0 0 5 .5V5a3 3 0 0 0-2.5-1zM12 9h3a2 2 0 0 0 2-2M12 15h4a2 2 0 0 1 2 2v2M16 11h4M20 11v-1"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.5 6.6L3 20l1.4-4.3A8 8 0 0 1 4 12z"/><path d="M9.5 10.5a2.5 2.5 0 1 1 4.5 1.5c-.8 1-2 1.3-2 2.5"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></symbol>
+ <symbol id="i-note" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></symbol>
+ <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+ <symbol id="i-playf" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-chevr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="i-chevd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/></symbol>
+ <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol>
+ <symbol id="i-fs" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></symbol>
+ <symbol id="i-back10" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+ <symbol id="i-fwd10" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+ <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+ <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5 12 19.5a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17.5a2 2 0 0 1-3-3l7.5-7.5"/></symbol>
+ <symbol id="i-bookmark" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v7l3-2 3 2V3"/></symbol>
+ <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z"/></symbol>
+ <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.9 3.5L20 15M20 20v-5h-5"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8S10.5 3 8 3.8C6 4.5 7 8 12 8zM12 8s1.5-5 4-4.2C18 4.5 17 8 12 8z"/></symbol>
+ <symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+ <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-5"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m3 7 7 7 4-4 7 7M21 12v5h-5"/></symbol>
+</svg>
+
+<div class="bgimg" aria-hidden="true"></div>
+<div class="sir" aria-hidden="true"></div>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="sk" style="width:40%;height:12px"></div><div class="sk" style="width:80%;height:38px"></div><div class="sk" style="width:65%;height:14px"></div>
+  <div class="sk" style="height:200px;border-radius:16px;margin-top:8px"></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px"><div class="sk" style="height:80px;border-radius:14px"></div><div class="sk" style="height:80px;border-radius:14px"></div><div class="sk" style="height:80px;border-radius:14px"></div></div>
+</div>
+
+<!-- barra do celular -->
+<header class="mtop">
+  <a class="logo" href="#/metas" aria-label="Instituto Souto"><img src="img/logo-souto.webp" alt="Instituto Souto" width="76" height="30"></a>
+  <span class="streak"><svg class="i"><use href="#i-flame"/></svg>13</span>
+  <button class="ib tap" data-open="ntf" aria-label="Avisos"><svg class="i"><use href="#i-bell"/></svg><span class="dot">3</span></button>
+  <a class="ib tap" href="#/comousar" aria-label="Como usar"><svg class="i"><use href="#i-help"/></svg></a>
+  <a class="uav tap" href="#/perfil" aria-label="Meu perfil" data-uav></a>
+</header>
+
+<!-- barra lateral -->
+<aside class="side" id="side" aria-label="Menu">
+  <div class="sbrand"><a href="#/metas"><img src="img/logo-souto.webp" alt="Instituto Souto" width="110" height="44"></a>
+    <span style="display:flex"><button class="ib tap" data-open="ntf" aria-label="Avisos"><svg class="i"><use href="#i-bell"/></svg></button><button class="ib tap close" data-close aria-label="Fechar menu"><svg class="i"><use href="#i-x"/></svg></button></span></div>
+  <nav class="snav" id="snav"></nav>
+  <div class="sfoot">
+    <div class="demo"><b>Modo demonstração</b><p>Aluno fictício, com duas semanas de estudo.</p><button data-reset>Começar do zero</button></div>
+    <a class="nv tap" href="#/comousar"><svg class="i"><use href="#i-help"/></svg>Como usar</a>
+    <button class="nv tap" data-theme-t><svg class="i"><use href="#i-sun"/></svg><span id="thl">Tema claro</span></button>
+    <a class="me tap" href="#/perfil"><span data-uav></span><div><b data-uname>Lucas Andrade</b><small>Progresso de demonstração</small></div></a>
+  </div>
+</aside>
+
+<main class="main" id="main"></main>
+
+<nav class="dock" aria-label="Navegação rápida">
+  <a class="dk tap" data-r="metas" href="#/metas"><span class="dki"><svg class="i"><use href="#i-home"/></svg></span>Metas</a>
+  <a class="dk tap dka" data-r="aulas" href="#/aula/ini-1"><span class="hint" aria-hidden="true"><i><svg class="i"><use href="#i-playf"/></svg></i>Clique aqui e veja a aula grátis</span><span class="dki"><svg class="i"><use href="#i-clap"/></svg></span>Aulas</a>
+  <a class="dk tap" data-r="apostilas" href="#/apostilas"><span class="dki"><svg class="i"><use href="#i-book"/></svg></span>Apostilas</a>
+  <a class="dk tap" data-r="questoes" href="#/questoes"><span class="dki"><svg class="i"><use href="#i-qlist"/></svg></span>Questões</a>
+  <button class="dk tap" data-open="mais"><span class="dki"><svg class="i"><use href="#i-menu"/></svg></span>Mais</button>
+</nav>
+<div class="gnote" id="gnote" role="status"></div>
+<div class="sheet2" id="mais" role="dialog" aria-label="Mais" aria-hidden="true"><div class="grab"><i></i></div><div class="s2h"><b>Mais</b><button class="ib tap" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div><nav class="mlist2" id="maisl"></nav></div>
+<div class="cmod" id="cmod" role="dialog" aria-modal="true" aria-label="Escolher curso" aria-hidden="true"><div class="cmh"><b>Para qual concurso você está se preparando?</b><button class="ib tap" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div><p class="cms">Escolha o seu curso. A meta de hoje, o edital e as questões do início passam a seguir o concurso escolhido. Dá para trocar quando quiser. Na demonstração, todos os cursos ficam com as funções limitadas.</p><div class="chips" id="cchips"><button class="chip" data-cf="Todos">Todos</button><button class="chip" data-cf="Polícia Militar">Polícia Militar</button><button class="chip" data-cf="Polícia Penal">Polícia Penal</button><button class="chip" data-cf="Guarda Municipal">Guarda Municipal</button><button class="chip" data-cf="Socioeducativo">Socioeducativo</button></div><div class="cgrid" id="cgrid"></div><button class="cmf" data-close>× Estudar sem curso definido</button></div>
+<div class="sheet acct" id="acct" role="dialog" aria-modal="true" aria-labelledby="ac-t" aria-hidden="true"><div class="grab"><i></i></div><button class="sx tap" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button><div class="sbody" id="abody"></div></div>
+
+<div class="ntf" id="ntf" role="dialog" aria-label="Avisos" aria-hidden="true">
+  <h3>Avisos</h3>
+  <button data-lk="simulado" data-n="Simulado 03 · GM São Gonçalo"><span class="icb"><svg class="i"><use href="#i-file"/></svg></span><span><b>Simulado 03 liberado</b><small>80 questões no padrão Selecon · 4h00</small></span></button>
+  <button data-lk="revisao"><span class="icb"><svg class="i"><use href="#i-brain"/></svg></span><span><b>10 questões para revisar hoje</b><small>Leva poucos minutos</small></span></button>
+  <button data-lk="metas" data-n="Meta 2"><span class="icb"><svg class="i"><use href="#i-home"/></svg></span><span><b>Meta 2 em andamento</b><small>9 de 27 atividades feitas</small></span></button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" aria-hidden="true">
+  <div class="grab"><i></i></div>
+  <button class="sx tap" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
+  <div class="sbody" id="sbody"></div>
+  <div class="sfoot2"><a class="cta tap" id="ctaBtn" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-bolt"/></svg>Garantir meu combo</a><button class="ghost tap" data-close>Continuar explorando</button></div>
+</div>
+
+<div class="toast" id="toast" role="status"><svg class="i"><use href="#i-check"/></svg><span></span></div>
+
+<script src="js/data.js"></script>
+<script src="js/conteudo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
