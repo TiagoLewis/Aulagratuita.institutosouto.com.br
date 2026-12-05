@@ -1107,3 +1107,5 @@ body{background:transparent}
 @media (min-width:640px){.cgrid .cc{height:176px;min-height:176px}}
 .cmod .chips{flex:none;padding-bottom:4px}
 .cmod{max-height:calc(100dvh - 24px - var(--st) - var(--sb))}
+
+.pspeed.hdq{min-width:40px;margin-right:4px}.pspeed.hdq.on{background:var(--bl);border-color:var(--bl)}

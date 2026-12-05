@@ -209,7 +209,7 @@ V.aula=()=>{const a=CUR,md=a.mod,i=md.aulas.indexOf(a),gi=ALL.indexOf(a),nx=ALL[
   <div class="ptop"><span class="ptag">Aula gratuita</span></div>
   <button class="pbig" id="big" aria-label="Reproduzir"><svg><use href="#i-playf"/></svg></button>
   <div class="pui"><div class="seek" id="seek" role="slider" aria-label="Posição do vídeo" tabindex="0"><div class="tr"><div class="bf" id="bf"></div><div class="pr" id="pr"></div></div><div class="th" id="th"></div></div>
-  <div class="prow"><button class="ib fill" id="pp" aria-label="Reproduzir">${ic("playf")}</button><span class="ptime" id="tm">0:00 / 0:00</span><span class="psp"></span><button class="pspeed" id="spd">1x</button><button class="ib" id="fsb" aria-label="Tela cheia">${ic("fs")}</button></div></div>
+  <div class="prow"><button class="ib fill" id="pp" aria-label="Reproduzir">${ic("playf")}</button><span class="ptime" id="tm">0:00 / 0:00</span><span class="psp"></span>${a.srcHD?`<button class="pspeed hdq ${S.hd?"on":""}" id="hdq" aria-label="Qualidade do vídeo">${S.hd?"HD":"SD"}</button>`:""}<button class="pspeed" id="spd">1x</button><button class="ib" id="fsb" aria-label="Tela cheia">${ic("fs")}</button></div></div>
   <div class="skel"></div><div class="endc" id="endc"></div></div></div>
  <div class="pinfo">
   <div class="pctl"><div class="segs spd" role="group" aria-label="Velocidade">${speeds.map((v,k)=>`<button class="${k===si?"on":""}" data-spd="${k}">${String(v).replace(".",",")}x</button>`).join("")}</div>
@@ -247,7 +247,10 @@ const showUI=()=>{pl.classList.remove("idle");clearTimeout(hideT);if(!vd.paused)
 const upd=()=>{const d=vd.duration||0,t=vd.currentTime||0,p=d?t/d*100:0;$("#pr").style.width=p+"%";$("#th").style.left=p+"%";$("#tm").textContent=`${fmt(t)} / ${fmt(d)}`;try{if(vd.buffered.length)$("#bf").style.width=vd.buffered.end(vd.buffered.length-1)/d*100+"%"}catch(e){}};
 const setSpd=k=>{si=Math.max(0,Math.min(speeds.length-1,k));if(vd)vd.playbackRate=speeds[si];const b=$("#spd");if(b)b.textContent=String(speeds[si]).replace(".",",")+"x";$$("[data-spd]").forEach(x=>x.classList.toggle("on",+x.dataset.spd===si))};
 const toggle=()=>{if(vd.paused)vd.play().catch(()=>{});else vd.pause()};
-const initPlayer=auto=>{vd=$("#vd");pl=$("#pl");const V0=vd;const a=CUR;pl.style.backgroundImage=`url(${a.poster||a.th})`;vd.poster=a.poster||a.th;vd.src=a.src;vd.playbackRate=speeds[si];$("#spd").textContent=speeds[si]+"x";
+const slowNet=()=>{try{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||"")))}catch(e){return false}};
+if(S.hd==null)S.hd=innerWidth>=1024&&!slowNet()?1:0;
+const vsrc=a=>a.srcHD&&S.hd?a.srcHD:a.src;
+const initPlayer=auto=>{vd=$("#vd");pl=$("#pl");const V0=vd;const a=CUR;pl.style.backgroundImage=`url(${a.poster||a.th})`;vd.poster=a.poster||a.th;vd.src=vsrc(a);vd.playbackRate=speeds[si];$("#spd").textContent=speeds[si]+"x";
  vd.addEventListener("loadedmetadata",()=>{if(vd!==V0)return;pl.classList.remove("loading");const p=S.pos[a.id];if(p&&p<vd.duration-3)vd.currentTime=p;upd();if(auto)vd.play().catch(()=>{})},{once:true});
  setTimeout(()=>pl&&pl.classList.remove("loading"),2500);
  vd.addEventListener("play",()=>{if(vd!==V0)return;setPP();showUI()});vd.addEventListener("pause",()=>{if(vd!==V0)return;setPP();showUI();S.pos[a.id]=vd.currentTime;save()});
@@ -255,6 +258,7 @@ const initPlayer=auto=>{vd=$("#vd");pl=$("#pl");const V0=vd;const a=CUR;pl.style
  vd.addEventListener("waiting",()=>{if(vd===V0)pl.classList.add("loading")});vd.addEventListener("playing",()=>{if(vd===V0)pl.classList.remove("loading")});
  vd.addEventListener("ended",()=>{if(vd!==V0)return;S.pos[a.id]=0;if(!S.done[a.id]){S.done[a.id]=1;save();afterDone()}endCard()});
  $("#big").onclick=e=>{e.stopPropagation();toggle()};$("#pp").onclick=e=>{e.stopPropagation();toggle()};
+ const hq=$("#hdq");if(hq)hq.onclick=e=>{e.stopPropagation();const t=vd.currentTime,pz=vd.paused;S.hd=S.hd?0:1;save();hq.textContent=S.hd?"HD":"SD";hq.classList.toggle("on",!!S.hd);pl.classList.add("loading");vd.src=vsrc(a);vd.playbackRate=speeds[si];vd.addEventListener("loadedmetadata",()=>{vd.currentTime=t;pl.classList.remove("loading");if(!pz)vd.play().catch(()=>{})},{once:true});toast(S.hd?"Qualidade HD (1080p)":"Qualidade leve (720p)")};
  $("#spd").onclick=e=>{e.stopPropagation();setSpd((si+1)%speeds.length);showUI()};
  $("#fsb").onclick=e=>{e.stopPropagation();if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
   if(pl.requestFullscreen)pl.requestFullscreen().then(()=>{try{screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}).catch(()=>vd.webkitEnterFullscreen&&vd.webkitEnterFullscreen());else if(pl.webkitRequestFullscreen)pl.webkitRequestFullscreen();else if(vd.webkitEnterFullscreen)vd.webkitEnterFullscreen()};
@@ -384,12 +388,14 @@ addEventListener("resize",posHint);
 /* ================= ROTEADOR ================= */
 const go=(r,auto)=>{if(location.hash==="#/"+r)render(auto);else{AUTO=auto;location.hash="#/"+r}};
 let AUTO=false;
-let lastLeave=0;
+let lastLeave=0,conteudoP=null;
+const needConteudo=()=>conteudoP||(conteudoP=new Promise(r=>{const sc=document.createElement("script");sc.src="js/conteudo.js";sc.onload=r;sc.onerror=r;document.head.appendChild(sc)}));
 const render=auto=>{auto=auto||AUTO;AUTO=false;clearInterval(endT);const prev=ROUTE;
  let r=(location.hash.replace(/^#\/?/,"")||"aula").split("/");let name=r[0];
  if(gated(name)&&V[name]){gateBlock();name="aula";r=["aula","ini-1"];try{history.replaceState(null,"","#/aula/ini-1")}catch(e){}}
  if(name==="aula"){const a=BYID[r[1]]||CUR;if(!a.free){openLock("aula",a.t);name="aulas"}else{if(vd&&!vd.paused&&CUR)S.pos[CUR.id]=vd.currentTime;CUR=a;S.last=a.id;save()}}
  if(!V[name])name="aula";
+ if((name==="flashcards"||name==="mapas")&&!window.FLASH){$("#main").innerHTML='<div class="sk" style="height:46px;width:60%;margin:20px 0"></div><div class="sk" style="height:300px;border-radius:16px"></div>';needConteudo().then(()=>render());return}
  ROUTE=name;[...stack].forEach(id=>{if(id!=="sheet")closeLayer(id,true)});
  document.body.classList.toggle("onaula",name==="aula");document.body.classList.toggle("gated",!S.unl);
  if(prev==="aula"&&name!=="aula"&&S.unl&&!S.done["ini-1"]&&Date.now()-lastLeave>45000){lastLeave=Date.now();setTimeout(leaveNote,700)}
@@ -445,5 +451,5 @@ if(!S.unl&&location.hash&&!/^#\/aula/.test(location.hash)){try{history.replaceSt
 setTimeout(()=>{if(!S.unl&&ROUTE==="aula")gnote(`<b>Bem-vindo à aula grátis</b><p>Dê o play: com ${GATE} s de vídeo o menu é liberado.</p>`,{ic:"playf",t:5500})},1600);
 render(false);
 const boot=()=>{const b=$("#boot");if(!b||b.dataset.out)return;b.dataset.out=1;b.classList.add("out");setTimeout(()=>b.remove(),400)};
-if(document.readyState==="complete")setTimeout(boot,400);else addEventListener("load",()=>setTimeout(boot,200));setTimeout(boot,1800);
+requestAnimationFrame(()=>setTimeout(boot,120));setTimeout(boot,1500);
 })();

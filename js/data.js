@@ -15,7 +15,7 @@ const MODS_RAW=[
 ["Responsabilidade civil do Estado.","da",6],["Roubo e Extorsão","dp",1],["Segurança da Informação","inf",4],["Sistema Operacional","inf",9],
 ["Sistema Único de Segurança Pública (SUSP) - Lei Federal nº 13.675/2018","lgm",4],["Teoria da Constituição","dc",4],["Word","inf",6]];
 const TH=[1,2,3,4,5,7,8,9,10,11,12];
-const FREEL={id:"ini-1",t:"Aula gratuita: ABORTO (art. 124 ao 128, CP)",d:"33:53",free:1,src:"video/aborto.mp4",th:"img/aborto-th.webp",poster:"img/aborto-poster.webp",
+const FREEL={id:"ini-1",t:"Aula gratuita: ABORTO (art. 124 ao 128, CP)",d:"33:53",free:1,src:"video/aborto-720.mp4",srcHD:"video/aborto-1080.mp4",th:"img/aborto-th.webp",poster:"img/aborto-poster.webp",
  desc:"Aula completa do Prof. Ismael Souto sobre os crimes de aborto do Código Penal: autoaborto e consentimento (art. 124), aborto sem e com o consentimento da gestante (arts. 125 e 126), a forma majorada (art. 127) e as hipóteses do art. 128, com questões comentadas no estilo de prova.",
  pts:["Sujeito ativo, sujeito passivo e bem jurídico de cada tipo","Por que a gestante que consente responde pelo art. 124 e o terceiro pelo art. 126","Aborto necessário e aborto em gravidez resultante de estupro (art. 128)","Competência do Tribunal do Júri e ação penal pública incondicionada"]};
 const MODS=[];
