@@ -24,8 +24,8 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .tap:active{transform:scale(.97)}
 
 /* fundo e sirene */
-.bgimg{position:fixed;inset:0;z-index:-2;background:#000 url(../img/bg-m.webp) center 20%/cover no-repeat}
-.bgimg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 20%,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.7) 100%)}
+.bgimg{position:fixed;inset:0;z-index:-2;background:#000 url(../img/bg-m.webp) center top/cover no-repeat}
+.bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.62) 100%)}
 :root[data-theme=light] .bgimg{opacity:.07}
 .sir{position:fixed;top:0;left:0;right:0;height:3px;z-index:75;background:linear-gradient(90deg,#2f5bd3 0 50%,#e5443a 50% 100%)}
 
@@ -730,7 +730,8 @@ body.ctab .toast{bottom:calc(var(--dock) + var(--sb) + 88px)}
   .nv{min-height:36px;font-size:13px}
   .nv svg.i{width:16px;height:16px}
   .scrim{display:none}
-  .bgimg{left:var(--side);background-image:url(../img/bg.webp),url(../img/bg-m.webp);background-size:auto 100%,cover;background-position:right top,center 20%;background-repeat:no-repeat}
+  .bgimg{left:var(--side);background:#000 url(../img/bg.webp) center/cover no-repeat}
+  .bgimg::after{background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.42) 40%,rgba(0,0,0,.28) 100%),linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
   .sir{left:var(--side)}
   .main{margin-left:calc(var(--side) + max(24px,(100vw - var(--side) - 1000px)/2));margin-right:auto;padding:36px 0 60px;max-width:1000px;width:calc(100vw - var(--side) - 48px)}
   .ph{flex-direction:row;justify-content:space-between;align-items:flex-end}
@@ -856,7 +857,7 @@ body.ctab .toast{bottom:calc(var(--dock) + var(--sb) + 88px)}
 /* fundo: no celular a foto da viatura fica atrás de tudo */
 @media (max-width:1023px){
   .bgimg{background:#000 url(../img/bg-m.webp) center top/cover no-repeat}
-  .bgimg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.5) 100%)}
+  .bgimg::after{background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.45) 50%,rgba(0,0,0,.65) 100%)}
   .side{display:none}
 }
 
@@ -1109,3 +1110,19 @@ body{background:transparent}
 .cmod{max-height:calc(100dvh - 24px - var(--st) - var(--sb))}
 
 .pspeed.hdq{min-width:40px;margin-right:4px}.pspeed.hdq.on{background:var(--bl);border-color:var(--bl)}
+
+/* continue card, pills, course cards (igual ao sistema) */
+.btn.rnd{border-radius:999px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff;padding:0 13px}
+.cont{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:16px}
+.cont .cpl{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--bl);color:#fff;box-shadow:0 8px 22px rgba(47,107,255,.4)}
+.cont .cpl svg{width:19px;height:19px}
+.cont .ct{flex:1;min-width:0}.cont .ct b{display:block;font:800 15px var(--fb);margin-top:3px}
+.cont .ct small{display:block;font-size:12px;color:var(--tx2);margin-top:2px}
+.cont .cbar{height:4px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:9px;max-width:420px;overflow:hidden}.cont .cbar i{display:block;height:100%;background:var(--bl);border-radius:9px}
+.cont>.btn{flex:none}
+@media (max-width:520px){.cont{flex-wrap:wrap}.cont>.btn{width:100%}}
+.cc{background-size:100% auto!important}
+.cc::after{background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.7) 60%,#000 76%)!important}
+.cc .seu{gap:6px!important;padding:4px 10px!important;font:700 10px var(--fm)!important;letter-spacing:.12em;text-transform:uppercase}
+.cc .seu i{width:6px;height:6px;border-radius:50%;background:#fff}
+.gkc.g1{border-color:rgba(62,207,122,.45)}.gkc.g2{border-color:rgba(56,189,248,.42)}.gkc.g3{border-color:rgba(232,168,60,.5)}.gkc.g4{border-color:rgba(239,91,76,.5)}
