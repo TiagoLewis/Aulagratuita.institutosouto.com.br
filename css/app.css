@@ -1160,11 +1160,6 @@ body{background:transparent}
 .rv.in .minibars i:nth-child(2){animation-delay:.08s}.rv.in .minibars i:nth-child(3){animation-delay:.16s}.rv.in .minibars i:nth-child(4){animation-delay:.24s}.rv.in .minibars i:nth-child(5){animation-delay:.32s}.rv.in .minibars i:nth-child(6){animation-delay:.4s}.rv.in .minibars i:nth-child(7){animation-delay:.48s}
 @keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .rv.in .goal em{animation:lin .5s var(--ease) .9s both}
-/* sirene do topo piscando suave */
-.sir{background:linear-gradient(90deg,#2f5bd3 0 50%,#e5443a 50% 100%);animation:sirene 2.4s ease-in-out infinite}
-.sir::after{content:"";position:absolute;inset:0 0 -6px;background:inherit;filter:blur(8px);opacity:.6;animation:sirglow 1.2s steps(2) infinite}
-@keyframes sirene{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
-@keyframes sirglow{0%{clip-path:inset(0 50% 0 0)}100%{clip-path:inset(0 0 0 50%)}}
 /* brilho passando nos botões principais */
 .btn.b{position:relative;overflow:hidden;isolation:isolate}
 .btn.b::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
@@ -1185,4 +1180,4 @@ body{background:transparent}
  .cc:hover{background-size:108% auto!important}
  .gkc:hover b{text-shadow:0 0 18px rgba(255,255,255,.25)}
 }
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.sir,.sir::after,.btn.b::after,.eb.dot::before,.cont .cpl,.trow.cur .n{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.btn.b::after,.eb.dot::before,.cont .cpl,.trow.cur .n{animation:none!important}}
